@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Research in a Minute</title>
+<meta name="description" content="이 서비스는 마케팅 연구와 지식을 일반 비전공자에게 알기 쉽고 재미있게 알리고 싶은 상황에 있는 마케팅 교수를 위한 서비스입니다.">
+<style>
+  :root {
+    --bg: #f3f1ec;
+    --paper: #ffffff;
+    --ink: #1f2430;
+    --sub: #5b6272;
+    --line: #e3dfd6;
+    --accent: #1f4e79;
+    --accent-soft: #e8f0f8;
+    --later: #f6f3ec;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  header {
+    padding: 26px 28px 22px;
+    background: var(--accent);
+    color: #fff;
+  }
+  header h1 { margin: 0 0 2px; font-size: 28px; line-height: 1.25; }
+  header .ko { font-size: 15px; opacity: 0.9; }
+  header .intro {
+    margin: 14px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    font-size: 16px;
+  }
+  main { padding: 24px 28px 28px; }
+  section + section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 10px; font-size: 14px; color: var(--accent); letter-spacing: 0.02em; }
+  .step-label { display: inline-flex; align-items: center; gap: 8px; }
+  .num {
+    display: inline-block; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
+    line-height: 22px; text-align: center;
+  }
+  .lead { margin: 0 0 12px; }
+
+  /* drop zone */
+  .drop {
+    display: block;
+    padding: 28px 20px;
+    border: 2px dashed #b9c6d4;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .drop:hover, .drop.over { border-color: var(--accent); background: #dce8f4; }
+  .drop:focus-within { outline: 3px solid rgba(31,78,121,.35); outline-offset: 2px; }
+  .drop strong { display: block; font-size: 16px; }
+  .drop span { color: var(--sub); font-size: 14px; }
+  .drop .pick {
+    display: inline-block; margin-top: 12px; padding: 8px 16px;
+    border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+  }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .result { margin-top: 14px; display: none; }
+  .result.show { display: block; }
+  .file {
+    display: flex; gap: 10px; align-items: center;
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px;
+    font-weight: 700;
+  }
+  .file svg { flex: none; }
+  .file .name { overflow-wrap: anywhere; }
+  .notice {
+    margin: 10px 0 0; padding: 12px 14px;
+    background: var(--later); border-left: 4px solid var(--accent); border-radius: 8px;
+  }
+  .error { margin: 10px 0 0; color: #9b2c2c; font-weight: 700; }
+
+  /* example */
+  .example { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; }
+  .frame {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1b1917;
+    border: 1px solid var(--line);
+  }
+  .frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .hint { margin: 8px 0 0; color: var(--sub); font-size: 13px; }
+  .cite { margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; }
+  .cite p { margin: 0; }
+  .cite a { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
+  .summary { margin: 0 0 16px; }
+  .summary dt { color: var(--sub); font-weight: 600; font-size: 13px; }
+  .summary dd { margin: 0 0 8px; }
+
+  details { border: 1px solid var(--line); border-radius: 10px; }
+  details + details { margin-top: 10px; }
+  summary {
+    padding: 12px 16px; cursor: pointer; font-weight: 700; color: var(--accent);
+    list-style-position: inside;
+  }
+  details[open] > summary { border-bottom: 1px solid var(--line); }
+  .scenes { list-style: none; margin: 0; padding: 0; }
+  .scene { padding: 14px 16px; border-top: 1px solid var(--line); }
+  .scene:first-child { border-top: 0; }
+  .scene-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
+  .scene-head .t { color: var(--sub); font-size: 13px; }
+  .scene .narr { margin: 0 0 6px; font-weight: 700; }
+  .scene dl { margin: 0; font-size: 14px; }
+  .scene dl div { display: grid; grid-template-columns: 70px 1fr; gap: 8px; padding: 2px 0; }
+  .scene dt { color: var(--sub); }
+  .scene dd { margin: 0; }
+  pre.raw {
+    margin: 0; padding: 14px 16px; max-height: 420px; overflow: auto;
+    font: 13px/1.6 Consolas, "D2Coding", monospace; white-space: pre-wrap; word-break: break-all;
+    background: var(--later);
+  }
+  .inner { margin: 12px 16px 16px; }
+
+  @media (max-width: 760px) {
+    .example { grid-template-columns: 1fr; }
+    .frame { max-width: 340px; margin: 0 auto; }
+    .hint { text-align: center; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    main, header { padding-left: 16px; padding-right: 16px; }
+    header h1 { font-size: 24px; }
+    .scene dl div { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Marketing Research in a Minute</h1>
+    <div class="ko">1분으로 보는 마케팅 리서치</div>
+    <p class="intro">이 서비스는 마케팅 연구와 지식을 일반 비전공자에게 알기 쉽고 재미있게 알리고 싶은 상황에 있는 마케팅 교수를 위한 서비스입니다.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-upload">
+      <h2 id="h-upload" class="step-label"><span class="num">1</span>논문 PDF 넣기</h2>
+      <p class="lead">내 컴퓨터 폴더에 있는 논문 PDF 파일을 넣는다.</p>
+
+      <label class="drop" id="drop">
+        <strong>PDF 파일을 여기에 끌어다 놓기</strong>
+        <span>또는</span><br>
+        <span class="pick">파일 고르기</span>
+        <input type="file" id="file" accept=".pdf,application/pdf">
+      </label>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="file">
+          <svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1h11l5 5v17H2z" fill="#fff" stroke="#1f4e79" stroke-width="1.6"/><path d="M13 1v5h5" fill="none" stroke="#1f4e79" stroke-width="1.6"/><text x="10" y="18" font-size="6" font-weight="700" text-anchor="middle" fill="#1f4e79" font-family="sans-serif">PDF</text></svg>
+          <span class="name" id="fname"></span>
+        </div>
+        <p class="error" id="ferr" hidden>PDF 파일을 넣어 주세요.</p>
+        <p class="notice" id="fnote">자동으로 영상을 만드는 기능은 준비 중입니다. 아래 예시는 같은 방법으로 미리 만든 결과입니다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-example">
+      <h2 id="h-example" class="step-label"><span class="num">2</span>결과 예시</h2>
+      <p class="lead">대본과 자막이 붙은 세로 영상을 받는다.</p>
+
+      <div class="example">
+        <div>
+          <div class="frame">
+            <iframe src="shorts/left-digit-pricing/animation.html" title="결과 예시: 왼쪽 숫자 효과 세로 영상" loading="lazy"></iframe>
+          </div>
+          <p class="hint">영상을 누르면 멈추고, 다시 누르면 재생됩니다.</p>
+        </div>
+
+        <div>
+          <div class="cite">
+            <p>Thomas, M., &amp; Morwitz, V. (2005). Penny Wise and Pound Foolish: The Left-Digit Effect in Price Cognition. <i>Journal of Consumer Research</i>, 32(1), 54–64.</p>
+            <p style="margin-top:6px">DOI: <a href="https://doi.org/10.1086/429600" target="_blank" rel="noopener">https://doi.org/10.1086/429600</a></p>
+          </div>
+
+          <dl class="summary"><dt>한 줄 정리</dt><dd>1센트가 아니라 맨 앞자리 숫자가 바뀔 때, 가격이 덜 비싸게 느껴졌다.</dd><dt>길이</dt><dd>60초 / 장면 8개</dd></dl>
+
+          <details>
+            <summary>대본 펼치기 (장면 8개)</summary>
+            <ol class="scenes">
+              <li class="scene">
+                <div class="scene-head"><span class="num">1</span><span class="t">0-4초</span></div>
+                <p class="narr">딱 1센트 내렸을 뿐인데, 왜 더 싸 보일까요?</p>
+                <dl>
+                  <div><dt>화면 글자</dt><dd>1센트 차이, 왜 달라 보일까?</dd></div>
+                  <div><dt>그림</dt><dd>가게 진열대의 볼펜 가격표. 판매자 손이 &quot;$3.00&quot; 스티커 위에 &quot;$2.99&quot; 스티커를 붙이고, 물음표가 떠오른다. (실험 장면이 아니라 시청자 질문용 장면. 시청자가 겪어 봤을 법한 장면)</dd></div>
+                  <div><dt>근거</dt><dd>훅 / 한 문장 요약</dd></div>
+                </dl>
+              </li>
+              <li class="scene">
+                <div class="scene-head"><span class="num">2</span><span class="t">4-10초</span></div>
+                <p class="narr">2005년 두 연구자가 물었어요. 9로 끝나는 가격은 언제 싸게 느껴질까?</p>
+                <dl>
+                  <div><dt>화면 글자</dt><dd>9로 끝나면 언제 싸 보일까?</dd></div>
+                  <div><dt>그림</dt><dd>연구자 두 명 실루엣과 &quot;$_.99&quot; 가격표 위의 큰 물음표. 아래에 작게 &quot;Thomas &amp; Morwitz, 2005&quot;</dd></div>
+                  <div><dt>근거</dt><dd>연구 질문 (p.54–56)</dd></div>
+                </dl>
+              </li>
+              <li class="scene">
+                <div class="scene-head"><span class="num">3</span><span class="t">10-19초</span></div>
+                <p class="narr">미국 대학생 52명에게 펜 광고 책자를 보여 줬어요. 절반은 2.99달러, 절반은 3달러 볼펜을 봤죠.</p>
+                <dl>
+                  <div><dt>화면 글자</dt><dd>52명, 두 그룹으로 나눔</dd></div>
+                  <div><dt>그림</dt><dd>화면을 위아래 두 칸으로 나눈다. 위 &quot;A 그룹&quot; 사람 아이콘 앞에 펼친 종이 광고 책자, 볼펜 $2.99. 아래 &quot;B 그룹&quot; 사람 아이콘 앞에 같은 모양의 책자, 볼펜 $3.00. 두 책자 구석에 같은 비교용 펜 &quot;$4.00&quot;이 작게 보인다. 각 그룹 사람은 자기 책자만 본다. 하단 작은 자막: &quot;실제 실험에선 각자 2.99와 3.00 중 하나만 봤어요&quot;</dd></div>
+                  <div><dt>근거</dt><dd>방법: 참가자 52명, 참가자 간 설계, 소책자 자극, 표 1 (p.56) / 말해도 되는 주장 &quot;절반은 .99, 절반은 .00&quot;</dd></div>
+                </dl>
+              </li>
+              <li class="scene">
+                <div class="scene-head"><span class="num">4</span><span class="t">19-26초</span></div>
+                <p class="narr">그리고 &#39;이 펜은 비싸다&#39;에 얼마나 동의하는지 1에서 5점으로 답했어요.</p>
+                <dl>
+                  <div><dt>화면 글자</dt><dd>&quot;이 펜은 비싸다&quot; 1~5점</dd></div>
+                  <div><dt>그림</dt><dd>두 그룹 책자 아래에 같은 1~5점 눈금 막대가 나타난다. 1 = 전혀 아니다, 5 = 매우 그렇다. 금액 입력칸은 없다.</dd></div>
+                  <div><dt>근거</dt><dd>방법: 측정 5점 척도 (p.57)</dd></div>
+                </dl>
+              </li>
+              <li class="scene">
+                <div class="scene-head"><span class="num">5</span><span class="t">26-34초</span></div>
+                <p class="narr">2.99달러 그룹의 &#39;비싸다&#39; 점수는 2.07점. 3달러 그룹 2.76점보다 확실히 낮았어요.</p>
+                <dl>
+                  <div><dt>화면 글자</dt><dd>2.07점 vs 2.76점 (5점 만점)</dd></div>
+                  <div><dt>그림</dt><dd>두 그룹 눈금 막대가 채워진다. A 그룹(볼펜 $2.99) 2.07점, B 그룹(볼펜 $3.00) 2.76점. 숫자를 막대 옆에 그대로 표시. 가격표의 앞자리 &quot;2&quot;와 &quot;3&quot;에 동그라미.</dd></div>
+                  <div><dt>근거</dt><dd>핵심 결과 1 (p.57, 그림 1) / 말해도 되는 주장 1</dd></div>
+                </dl>
+              </li>
+              <li class="scene">
+                <div class="scene-head"><span class="num">6</span><span class="t">34-43초</span></div>
+                <p class="narr">그런데 만년필은 똑같이 1센트 차이인데? 2.61점 대 2.65점, 거의 차이가 없었어요.</p>
+                <dl>
+                  <div><dt>화면 글자</dt><dd>3.59 vs 3.60: 거의 같음</dd></div>
+                  <div><dt>그림</dt><dd>같은 두 그룹 책자에서 이어서 만년필 광고가 나온다. A 그룹 만년필 $3.59, B 그룹 만년필 $3.60. 두 가격의 앞자리 &quot;3&quot;에 같은 색 동그라미(둘 다 3). 눈금 막대 A 2.61점, B 2.65점으로 거의 같은 높이.</dd></div>
+                  <div><dt>근거</dt><dd>핵심 결과 2 (p.57, 그림 1) / 말해도 되는 주장 2</dd></div>
+                </dl>
+              </li>
+              <li class="scene">
+                <div class="scene-head"><span class="num">7</span><span class="t">43-52초</span></div>
+                <p class="narr">차이를 만든 건 1센트가 아니라 앞자리 숫자였어요. 연구자들은 왼쪽부터 읽는 방식 때문일 수 있다고 봐요.</p>
+                <dl>
+                  <div><dt>화면 글자</dt><dd>왼쪽 숫자 효과 (left-digit effect)</dd></div>
+                  <div><dt>그림</dt><dd>가격표 &quot;$2.99&quot; 위로 눈 모양 아이콘이 왼쪽에서 오른쪽으로 화살표를 따라 이동한다. 첫 숫자 &quot;2&quot;에서 작은 저울이 살짝 기운다. 뒷자리 &quot;.99&quot;는 그대로 선명하게 남아 있다. 하단 작은 글씨: &quot;연구자들의 가능한 설명&quot;</dd></div>
+                  <div><dt>근거</dt><dd>말해도 되는 주장 3, 마지막 항목(가능한 설명, p.55) / 비유 후보 2</dd></div>
+                </dl>
+              </li>
+              <li class="scene">
+                <div class="scene-head"><span class="num">8</span><span class="t">52-60초</span></div>
+                <p class="narr">다만 항상 그런 건 아니에요. 다음에 .99 가격을 보면, 앞자리가 바뀌었는지 한번 봐 주세요.</p>
+                <dl>
+                  <div><dt>화면 글자</dt><dd>앞자리가 바뀌는 1센트에 주목</dd></div>
+                  <div><dt>그림</dt><dd>가격표 두 쌍이 나란히 놓인다: &quot;$2.99 / $3.00&quot;(앞자리 2와 3에 서로 다른 색 동그라미)과 &quot;$3.59 / $3.60&quot;(앞자리 3에 같은 색 동그라미). 모든 숫자는 끝까지 선명하게 유지하고, 각 쌍 옆에 작은 물음표가 뜬다. 하단 작은 글씨 2줄: &quot;미국 대학생 52명, 펜 광고 판단 실험(실제 구매 측정 안 함)&quot; / &quot;Thomas &amp; Morwitz (2005), Journal of Consumer Research&quot;</dd></div>
+                  <div><dt>근거</dt><dd>말해도 되는 주장 &quot;항상 그런 건 아니다&quot;(p.63) / 핵심 결과 1&#183;2 대비 / 한계(표본&#183;상황) / 출처</dd></div>
+                </dl>
+              </li>
+            </ol>
+          </details>
+          <details>
+            <summary>script.md 원문 전체</summary>
+            <pre class="raw"># 대본: 1센트 내렸을 뿐인데 왜 싸 보일까? (왼쪽 숫자 효과)
+- 길이: 60초 / 장면 8개
+- 한 줄 정리: 1센트가 아니라 맨 앞자리 숫자가 바뀔 때, 가격이 덜 비싸게 느껴졌다.
+- 출처: Thomas, M., &amp; Morwitz, V. (2005). Penny Wise and Pound Foolish: The Left-Digit Effect in Price Cognition. *Journal of Consumer Research*, 32(1), 54–64. (Study 1A)
+
+## 연출 공통 원칙 (animation-builder 참고)
+- 9 끝/0 끝은 **참가자 간 조건**이다. 실험 장면(3~6)에서는 화면을 항상 &quot;A 그룹 | B 그룹&quot; 두 칸으로 나누고, 각 그룹은 자기 가격만 본다. 한 사람이 두 가격을 나란히 보거나, 한 가격표가 다른 가격으로 바뀌는 연출은 실험 장면에서 쓰지 않는다.
+- 실험 자극은 **종이 광고 책자(펼친 소책자)** 다. 실험 장면(3~6)에 휴대폰&#183;웹 화면을 그리지 않는다(p.56 Procedure &quot;booklet&quot;).
+- A 그룹 = 9 끝 가격($2.99 볼펜, $3.59 만년필), B 그룹 = 0 끝 가격($3.00 볼펜, $3.60 만년필). 두 그룹 모두 비교 기준 $4.00 펜을 함께 봤다.
+- 결과는 **1~5점 눈금 막대(게이지)** 로만 보여 준다. 눈금은 1부터 5까지 전체를 그려 차이를 시각적으로 부풀리지 않는다. %, 금액, &quot;몇 달러처럼 느낌&quot; 표시는 넣지 않는다.
+- 뒷자리 숫자가 사라지거나 흐려지는 연출은 쓰지 않는다(“뒷자리를 무시한다”로 오해될 수 있음).
+
+| # | 초 | 내레이션 | 화면 글자 | 그림 설명 | 근거(브리프 항목) |
+|---|----|---------|----------|----------|-----------------|
+| 1 | 0-4 | 딱 1센트 내렸을 뿐인데, 왜 더 싸 보일까요? | 1센트 차이, 왜 달라 보일까? | 가게 진열대의 볼펜 가격표. 판매자 손이 &quot;$3.00&quot; 스티커 위에 &quot;$2.99&quot; 스티커를 붙이고, 물음표가 떠오른다. (실험 장면이 아니라 시청자 질문용 장면. 시청자가 겪어 봤을 법한 장면) | 훅 / 한 문장 요약 |
+| 2 | 4-10 | 2005년 두 연구자가 물었어요. 9로 끝나는 가격은 언제 싸게 느껴질까? | 9로 끝나면 언제 싸 보일까? | 연구자 두 명 실루엣과 &quot;$_.99&quot; 가격표 위의 큰 물음표. 아래에 작게 &quot;Thomas &amp; Morwitz, 2005&quot; | 연구 질문 (p.54–56) |
+| 3 | 10-19 | 미국 대학생 52명에게 펜 광고 책자를 보여 줬어요. 절반은 2.99달러, 절반은 3달러 볼펜을 봤죠. | 52명, 두 그룹으로 나눔 | 화면을 위아래 두 칸으로 나눈다. 위 &quot;A 그룹&quot; 사람 아이콘 앞에 펼친 종이 광고 책자, 볼펜 $2.99. 아래 &quot;B 그룹&quot; 사람 아이콘 앞에 같은 모양의 책자, 볼펜 $3.00. 두 책자 구석에 같은 비교용 펜 &quot;$4.00&quot;이 작게 보인다. 각 그룹 사람은 자기 책자만 본다. 하단 작은 자막: &quot;실제 실험에선 각자 2.99와 3.00 중 하나만 봤어요&quot; | 방법: 참가자 52명, 참가자 간 설계, 소책자 자극, 표 1 (p.56) / 말해도 되는 주장 &quot;절반은 .99, 절반은 .00&quot; |
+| 4 | 19-26 | 그리고 &#39;이 펜은 비싸다&#39;에 얼마나 동의하는지 1에서 5점으로 답했어요. | &quot;이 펜은 비싸다&quot; 1~5점 | 두 그룹 책자 아래에 같은 1~5점 눈금 막대가 나타난다. 1 = 전혀 아니다, 5 = 매우 그렇다. 금액 입력칸은 없다. | 방법: 측정 5점 척도 (p.57) |
+| 5 | 26-34 | 2.99달러 그룹의 &#39;비싸다&#39; 점수는 2.07점. 3달러 그룹 2.76점보다 확실히 낮았어요. | 2.07점 vs 2.76점 (5점 만점) | 두 그룹 눈금 막대가 채워진다. A 그룹(볼펜 $2.99) 2.07점, B 그룹(볼펜 $3.00) 2.76점. 숫자를 막대 옆에 그대로 표시. 가격표의 앞자리 &quot;2&quot;와 &quot;3&quot;에 동그라미. | 핵심 결과 1 (p.57, 그림 1) / 말해도 되는 주장 1 |
+| 6 | 34-43 | 그런데 만년필은 똑같이 1센트 차이인데? 2.61점 대 2.65점, 거의 차이가 없었어요. | 3.59 vs 3.60: 거의 같음 | 같은 두 그룹 책자에서 이어서 만년필 광고가 나온다. A 그룹 만년필 $3.59, B 그룹 만년필 $3.60. 두 가격의 앞자리 &quot;3&quot;에 같은 색 동그라미(둘 다 3). 눈금 막대 A 2.61점, B 2.65점으로 거의 같은 높이. | 핵심 결과 2 (p.57, 그림 1) / 말해도 되는 주장 2 |
+| 7 | 43-52 | 차이를 만든 건 1센트가 아니라 앞자리 숫자였어요. 연구자들은 왼쪽부터 읽는 방식 때문일 수 있다고 봐요. | 왼쪽 숫자 효과 (left-digit effect) | 가격표 &quot;$2.99&quot; 위로 눈 모양 아이콘이 왼쪽에서 오른쪽으로 화살표를 따라 이동한다. 첫 숫자 &quot;2&quot;에서 작은 저울이 살짝 기운다. 뒷자리 &quot;.99&quot;는 그대로 선명하게 남아 있다. 하단 작은 글씨: &quot;연구자들의 가능한 설명&quot; | 말해도 되는 주장 3, 마지막 항목(가능한 설명, p.55) / 비유 후보 2 |
+| 8 | 52-60 | 다만 항상 그런 건 아니에요. 다음에 .99 가격을 보면, 앞자리가 바뀌었는지 한번 봐 주세요. | 앞자리가 바뀌는 1센트에 주목 | 가격표 두 쌍이 나란히 놓인다: &quot;$2.99 / $3.00&quot;(앞자리 2와 3에 서로 다른 색 동그라미)과 &quot;$3.59 / $3.60&quot;(앞자리 3에 같은 색 동그라미). 모든 숫자는 끝까지 선명하게 유지하고, 각 쌍 옆에 작은 물음표가 뜬다. 하단 작은 글씨 2줄: &quot;미국 대학생 52명, 펜 광고 판단 실험(실제 구매 측정 안 함)&quot; / &quot;Thomas &amp; Morwitz (2005), Journal of Consumer Research&quot; | 말해도 되는 주장 &quot;항상 그런 건 아니다&quot;(p.63) / 핵심 결과 1&#183;2 대비 / 한계(표본&#183;상황) / 출처 |
+
+## 분량 점검
+- 장면 8개, 각 4~9초, 총 60초.
+- 내레이션 음절 수(숫자는 읽는 소리 기준, 예: 2.07점 = &quot;이점영칠점&quot; 5음절, 52명 = &quot;오십이명&quot; 4음절, .99 = &quot;점구구&quot; 3음절):
+
+| # | 초 | 음절 | 초당 음절 |
+|---|----|------|----------|
+| 1 | 4 | 17 | 4.3 |
+| 2 | 6 | 29 | 4.8 |
+| 3 | 9 | 42 | 4.7 |
+| 4 | 7 | 29 | 4.1 |
+| 5 | 8 | 39 | 4.9 |
+| 6 | 9 | 37 | 4.1 |
+| 7 | 9 | 43 | 4.8 |
+| 8 | 8 | 37 | 4.6 |
+
+- 모든 장면이 초당 4~5음절 안에 들어온다.
+- 화면 글자 중 장면 5 &quot;2.07점 vs 2.76점 (5점 만점)&quot;과 장면 8 &quot;앞자리가 바뀌는 1센트에 주목&quot;은 15자를 조금 넘는다. 점수를 금액으로 착각하지 않게 하려는 표기와 검증자 제안 문구라 유지했다. 필요하면 animation-builder가 두 줄로 나눠도 된다.
+
+## 작성 메모 (검증자 참고)
+- 새로 만든 비유 없음. 장면 7은 브리프 비유 후보 2를 그대로 썼고, &quot;~일 수 있다&quot;는 표현을 유지했다.
+- 장면 1의 가격표 바꿔 붙이기는 훅용 생활 장면이며, 실험 참가자가 두 가격을 비교한 것처럼 보이지 않도록 실험 장면(3~6)과 분리했다. 장면 3 하단 자막으로 이 전환을 한 번 더 짚었다.
+- 장면 8은 효과를 줄이는 방법을 권하지 않고, 결과 1&#183;2의 차이(앞자리가 바뀌었는지)를 시청자가 직접 살펴보게 하는 관찰 권유로만 썼다.
+- 원화(9,900원) 예시, 매출&#183;구매 효과, &quot;%로 싸게 느낌&quot;, &quot;뒷자리 무시&quot;, &quot;앞자리만 읽는다&quot; 표현은 쓰지 않았다.
+- Study 1B, 2, 3&#183;4 보조 근거는 60초 분량 때문에 넣지 않았다(선택 의견의 Study 1B 한 줄은 장면 8이 초당 4.6음절이라 넣으면 기준을 넘음).
+
+## 수정 기록
+- (초안)
+- 1회차 검증 반영 (03_reviewer_script_r1.md)
+  - [반드시 1] 장면 8: 내레이션 &quot;앞자리만 말고 끝까지 읽어 보세요&quot; → &quot;앞자리가 바뀌었는지 한번 봐 주세요&quot;(관찰 권유). 화면 글자 &quot;앞자리 말고 끝까지 읽기&quot; → &quot;앞자리가 바뀌는 1센트에 주목&quot;. 그림의 &quot;손가락이 끝까지 짚는&quot; 연출을 결과 1&#183;2 가격 쌍 대비(앞자리 동그라미)로 바꿈. 근거 칸에 핵심 결과 1&#183;2 대비 추가.
+  - [반드시 2] 장면 3: 내레이션 &quot;온라인 펜 광고&quot; → &quot;펜 광고 책자&quot;. 그림의 휴대폰 화면 → 펼친 종이 광고 책자. 장면 4(&quot;두 그룹 책자 아래&quot;), 장면 6(&quot;책자의 다음 쪽으로&quot;)의 그림 설명도 같은 책자로 맞춤. 연출 공통 원칙에 &quot;종이 광고 책자, 휴대폰&#183;웹 화면 금지&quot; 줄 추가. 근거 칸에 &quot;소책자 자극&quot; 추가.
+  - [반드시 3] 장면 5: &quot;결과는요?&quot; 삭제, 문장 재구성(43→39음절, 초당 4.9). 장면 6: 내레이션에서 가격 삭제, &quot;만년필은 똑같이 1센트 차이인데?&quot;로 줄이고 점수 순서를 화면 글자(3.59 vs 3.60)와 맞춰 &quot;2.61점 대 2.65점&quot;으로 바꿈(49→37음절, 초당 4.1). 장면 7: &quot;맨&quot; 삭제, 두 번째 문장을 &quot;연구자들은 왼쪽부터 읽는 방식 때문일 수 있다고 봐요&quot;로 줄임(47→43음절, 초당 4.8). 분량 점검표를 실제 음절 수로 다시 셈.
+  - [선택] 장면 5 화면 글자 &quot;2.07 vs 2.76&quot; → &quot;2.07점 vs 2.76점 (5점 만점)&quot;, 그림의 점수에도 &quot;점&quot; 표기. 장면 3 하단 자막 &quot;실제 실험에선 한 사람이 한 가격만 봤어요&quot; 추가(내레이션 시간 변화 없음).
+  - 장면 1&#183;2&#183;4 내레이션과 화면 글자는 바꾸지 않음.
+- 2회차 검증 반영 (03_reviewer_script_r2.md)
+  - [반드시 1] 장면 3 하단 자막 &quot;실제 실험에선 한 사람이 한 가격만 봤어요&quot; → &quot;실제 실험에선 각자 2.99와 3.00 중 하나만 봤어요&quot;. 참가자는 비교 기준 $4.00 포함 펜 4개 가격을 봤고, 참가자 간 조건은 9 끝/0 끝뿐이므로(p.56 Design, 표 1). 내레이션 변화 없음, 시간 영향 없음.
+  - [선택] 장면 6 그림 설명 &quot;책자의 다음 쪽으로 넘어간다&quot; → &quot;책자에서 이어서 만년필 광고가 나온다&quot;. 원문은 쪽 구분을 밝히지 않았으므로(p.56 Procedure).
+  - 그 밖의 내레이션&#183;화면 글자&#183;그림 설명은 바꾸지 않음.</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var drop = document.getElementById('drop');
+  var input = document.getElementById('file');
+  var result = document.getElementById('result');
+  var fname = document.getElementById('fname');
+  var ferr = document.getElementById('ferr');
+  var fnote = document.getElementById('fnote');
+
+  // Only the file name is read. The file is never uploaded or opened.
+  function show(file) {
+    if (!file) return;
+    var isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+    fname.textContent = file.name;
+    ferr.hidden = isPdf;
+    fnote.hidden = !isPdf;
+    result.classList.add('show');
+  }
+
+  input.addEventListener('change', function () { show(input.files[0]); });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'dragend'].forEach(function (ev) {
+    drop.addEventListener(ev, function () { drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault();
+    drop.classList.remove('over');
+    show(e.dataTransfer.files[0]);
+  });
+  // A file dropped outside the box must not make the browser leave the page.
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
