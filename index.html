@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marketing Research in a Minute</title>
 <meta name="description" content="이 서비스는 마케팅 연구와 지식을 일반 비전공자에게 알기 쉽고 재미있게 알리고 싶은 상황에 있는 마케팅 교수를 위한 서비스입니다.">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Marketing Research in a Minute">
+<meta property="og:url" content="https://marketing-research-in-a-minute.vercel.app/">
+<meta property="og:title" content="Marketing Research in a Minute · 1분으로 보는 마케팅 리서치">
+<meta property="og:description" content="이 서비스는 마케팅 연구와 지식을 일반 비전공자에게 알기 쉽고 재미있게 알리고 싶은 상황에 있는 마케팅 교수를 위한 서비스입니다.">
+<meta property="og:image" content="https://marketing-research-in-a-minute.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Research in a Minute 로고와 예시 쇼츠 화면($2.99 vs $3.00)">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #f3f1ec;
@@ -138,6 +153,14 @@
     background: var(--later);
   }
   .inner { margin: 12px 16px 16px; }
+  .mail { margin: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  .mail-btn {
+    display: inline-block; padding: 9px 18px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-weight: 700; text-decoration: none;
+  }
+  .mail-btn:hover { background: #173d61; }
+  .mail-btn:focus-visible { outline: 3px solid rgba(31,78,121,.35); outline-offset: 2px; }
+  .mail .addr { color: var(--sub); overflow-wrap: anywhere; }
 
   @media (max-width: 760px) {
     .example { grid-template-columns: 1fr; }
@@ -344,6 +367,12 @@
           </details>
         </div>
       </div>
+    </section>
+
+    <section aria-labelledby="h-feedback">
+      <h2 id="h-feedback" class="step-label"><span class="num">3</span>의견 보내기</h2>
+      <p class="lead">써 보시고 헷갈린 곳이나 바라는 점을 이메일로 보내 주세요.</p>
+      <p class="mail"><a class="mail-btn" href="mailto:wangsuksuh19@gmail.com?subject=%5BMarketing%20Research%20in%20a%20Minute%5D%20%EC%9D%98%EA%B2%AC">의견 보내기</a> <span class="addr">wangsuksuh19@gmail.com</span></p>
     </section>
   </main>
 </div>
